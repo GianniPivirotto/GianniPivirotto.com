@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gianni Pivirotto</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#020617;
+    color:#e5e7eb;
+}
+
+/* Hintergrund */
+.bg{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background: radial-gradient(circle at 20% 20%, #1e293b, transparent),
+                radial-gradient(circle at 80% 30%, #0ea5e9, transparent),
+                radial-gradient(circle at 50% 80%, #22c55e, transparent);
+    filter: blur(80px);
+    z-index:-1;
+}
+
+/* HERO */
+.hero{
+    text-align:center;
+    padding:100px 20px 60px;
+}
+
+.profile-img{
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid rgba(255,255,255,0.2);
+}
+
+h1{
+    margin-top:20px;
+    font-size:36px;
+    font-weight:800;
+}
+
+.subtitle{
+    color:#94a3b8;
+    margin-top:10px;
+}
+
+/* Buttons */
+.btn{
+    display:inline-block;
+    margin:10px;
+    padding:12px 22px;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.primary{
+    background:linear-gradient(135deg,#22c55e,#4ade80);
+    color:#020617;
+}
+
+.primary:hover{
+    transform:scale(1.05);
+}
+
+.secondary{
+    border:1px solid rgba(255,255,255,0.2);
+    color:white;
+}
+
+/* Sections */
+section{
+    max-width:1000px;
+    margin:auto;
+    padding:60px 20px;
+}
+
+h2{
+    margin-bottom:25px;
+    font-size:24px;
+}
+
+/* Grid */
+.grid{
+    display:grid;
+    gap:20px;
+}
+
+@media(min-width:768px){
+    .grid{
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+/* Cards */
+.card{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.1);
+    backdrop-filter:blur(20px);
+    padding:20px;
+    border-radius:16px;
+    transition:0.4s;
+    opacity:0;
+    transform:translateY(40px);
+}
+
+.card.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+/* Highlight */
+.pilot{
+    background:linear-gradient(135deg,#0ea5e9,#22c55e);
+    color:#020617;
+    font-weight:600;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:40px;
+    color:#64748b;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<!-- HERO -->
+<div class="hero">
+    <img src="profil.jpg" class="profile-img" alt="Profilbild">
+    <h1>Gianni Pivirotto</h1>
+    <p class="subtitle">Verkauf | Kundenservice | Mehrsprachig</p>
+
+    <a href="tel:01733918318" class="btn primary">📞 Anrufen</a>
+    <a href="https://wa.me/491733918318" class="btn primary">💬 WhatsApp</a>
+    <a href="mailto:G-Pivirotto@mail.de" class="btn secondary">✉️ E-Mail</a>
+    <a href="lebenslauf.pdf" class="btn secondary" download>📄 Lebenslauf</a>
+</div>
+
+<!-- ERFAHRUNG -->
+<section>
+<h2>Berufserfahrung</h2>
+<div class="grid">
+    <div class="card">Seit 2022 – Verkäufer / Kassierer (EDEKA)</div>
+    <div class="card">2020–2022 – Impfzentrum Saarbrücken</div>
+    <div class="card">Callcenter Agent – Kundenservice</div>
+    <div class="card">Fluggastservice – Berlin & Hamburg</div>
+</div>
+</section>
+
+<!-- STÄRKEN -->
+<section>
+<h2>Stärken</h2>
+<div class="grid">
+    <div class="card">✔ Kundenorientierung</div>
+    <div class="card">✔ Zuverlässigkeit</div>
+    <div class="card">✔ Teamfähigkeit</div>
+    <div class="card">✔ Deutsch, Italienisch, Englisch</div>
+</div>
+</section>
+
+<!-- FLUGSIMULATION -->
+<section>
+<h2>Flugsimulation</h2>
+<div class="card pilot">
+✈️ Seit 2012 virtueller Pilot mit über 8.000 Flugstunden im Microsoft Flight Simulator (Kurz- und Langstrecke).  
+Technisches Verständnis, Navigation und strukturierte Arbeitsweise gehören zu meinen Stärken.
+</div>
+</section>
+
+<!-- KONTAKT -->
+<section>
+<h2>Kontakt</h2>
+<div class="card">
+📍 Saarbrücken<br>
+📞 0173 3918318<br>
+✉️ G-Pivirotto@mail.de<br><br>
+Bei Fragen können Sie sich jederzeit gerne an mich wenden.
+</div>
+</section>
+
+<footer>
+© 2026 Gianni Pivirotto
+</footer>
+
+<script>
+const cards=document.querySelectorAll('.card');
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+   if(entry.isIntersecting){
+     entry.target.classList.add('show');
+   }
+ });
+},{threshold:0.2});
+
+cards.forEach(card=>observer.observe(card));
+</script>
+
+</body>
